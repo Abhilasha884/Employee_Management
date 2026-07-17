@@ -1,0 +1,27 @@
+employee=[
+    {
+        "ID":1,
+        "Name":"Joy",
+        "email":"joy@gmail.com",
+        "password":"abc123",
+        "Dept":"IT",
+        "salary":8000
+    },
+    {
+        "ID":2,
+        "Name":"Jonny",
+        "email":"jonny@gmail.com",
+        "password":"jonny123",
+        "Dept":"Sales",
+        "salary":20000
+    },
+    {
+        "ID":3,
+        "Name":"Julie",
+        "email":"julie@gmail.com",
+        "password":"j124",
+        "Dept":"HR",
+        "salary":12000
+    },
+
+]

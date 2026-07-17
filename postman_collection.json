@@ -1,0 +1,385 @@
+{
+	"info": {
+		"_postman_id": "c6715142-1557-4924-a16c-4fa2eac462a5",
+		"name": "Employee API",
+		"description": "Employee API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40488855"
+	},
+	"item": [
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/employee",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"employee"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/employee",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"employee"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "date",
+							"value": "Tue, 14 Jul 2026 06:10:33 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "290"
+						},
+						{
+							"key": "content-type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"ID\": 1,\n        \"Name\": \"Joy\",\n        \"email\": \"joy@gmail.com\",\n        \"password\": \"abc123\",\n        \"Dept\": \"IT\",\n        \"salary\": 8000\n    },\n    {\n        \"ID\": 2,\n        \"Name\": \"Jonny\",\n        \"email\": \"jonny@gmail.com\",\n        \"password\": \"jonny123\",\n        \"Dept\": \"Sales\",\n        \"salary\": 20000\n    },\n    {\n        \"ID\": 3,\n        \"Name\": \"Julie\",\n        \"email\": \"julie@gmail.com\",\n        \"password\": \"j124\",\n        \"Dept\": \"HR\",\n        \"salary\": 12000\n    }\n]"
+				},
+				{
+					"name": "Get All Employees",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "date",
+							"value": "Tue, 14 Jul 2026 06:10:33 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "290"
+						},
+						{
+							"key": "content-type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"ID\": 1,\n        \"Name\": \"Joy\",\n        \"email\": \"joy@gmail.com\",\n        \"password\": \"abc123\",\n        \"Dept\": \"IT\",\n        \"salary\": 8000\n    },\n    {\n        \"ID\": 2,\n        \"Name\": \"Jonny\",\n        \"email\": \"jonny@gmail.com\",\n        \"password\": \"jonny123\",\n        \"Dept\": \"Sales\",\n        \"salary\": 20000\n    },\n    {\n        \"ID\": 3,\n        \"Name\": \"Julie\",\n        \"email\": \"julie@gmail.com\",\n        \"password\": \"j124\",\n        \"Dept\": \"HR\",\n        \"salary\": 12000\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "get employee by dept",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/employee/search?min_salary=5000&max_salary=15000",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"employee",
+								"search"
+							],
+							"query": [
+								{
+									"key": "Dept",
+									"value": "IT",
+									"disabled": true
+								},
+								{
+									"key": "min_salary",
+									"value": "5000"
+								},
+								{
+									"key": "max_salary",
+									"value": "15000"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "date",
+							"value": "Tue, 14 Jul 2026 06:25:21 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "170"
+						},
+						{
+							"key": "content-type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": \"Success\",\n    \"message\": \"Employee fetched successfully\",\n    \"data\": [\n        {\n            \"ID\": 1,\n            \"Name\": \"Joy\",\n            \"Dept\": \"IT\",\n            \"salary\": 8000\n        },\n        {\n            \"ID\": 3,\n            \"Name\": \"Julie\",\n            \"Dept\": \"HR\",\n            \"salary\": 12000\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "get employee by salary",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/employee/search?min_salary=5000&max_salary=15000",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"employee",
+								"search"
+							],
+							"query": [
+								{
+									"key": "min_salary",
+									"value": "5000"
+								},
+								{
+									"key": "max_salary",
+									"value": "15000"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "date",
+							"value": "Tue, 14 Jul 2026 06:26:05 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "170"
+						},
+						{
+							"key": "content-type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": \"Success\",\n    \"message\": \"Employee fetched successfully\",\n    \"data\": [\n        {\n            \"ID\": 1,\n            \"Name\": \"Joy\",\n            \"Dept\": \"IT\",\n            \"salary\": 8000\n        },\n        {\n            \"ID\": 3,\n            \"Name\": \"Julie\",\n            \"Dept\": \"HR\",\n            \"salary\": 12000\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"ID\": 4,\r\n    \"Name\": \"Alice\",\r\n    \"email\": \"alice@gmail.com\",\r\n    \"password\": \"alice123\",\r\n    \"Dept\": \"IT\",\r\n    \"salary\": 9000\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/employee/create",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"employee",
+						"create"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "create",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ID\": 4,\r\n    \"Name\": \"Alice\",\r\n    \"email\": \"alice@gmail.com\",\r\n    \"password\": \"alice123\",\r\n    \"Dept\": \"IT\",\r\n    \"salary\": 9000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/employee/create",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"employee",
+								"create"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "date",
+							"value": "Tue, 14 Jul 2026 06:31:19 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "62"
+						},
+						{
+							"key": "content-type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": \"success\",\n    \"message\": \"Employee created successfully\"\n}"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "get employee by id",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/employee/1",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"employee",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "date",
+							"value": "Tue, 14 Jul 2026 06:33:18 GMT"
+						},
+						{
+							"key": "server",
+							"value": "uvicorn"
+						},
+						{
+							"key": "content-length",
+							"value": "117"
+						},
+						{
+							"key": "content-type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": \"success\",\n    \"message\": \"Employee fetched successfully\",\n    \"data\": {\n        \"ID\": 1,\n        \"Name\": \"Joy\",\n        \"Dept\": \"IT\",\n        \"salary\": 8000\n    }\n}"
+				}
+			]
+		}
+	]
+}
