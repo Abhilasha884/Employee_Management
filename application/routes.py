@@ -1,97 +1,128 @@
-from fastapi import APIRouter,HTTPException
-from .database import employee
+from fastapi import Depends,APIRouter,HTTPException
+from .database import session
 from .model import Employee,Employee_response,standard_response
-
+from .database import engine,get_db
+from sqlalchemy.orm import Session
+from . import database_model
 
 router=APIRouter()
 @router.get('/employee')
-def get_employees():
+def get_employees(db: Session=Depends(get_db)):
     '''to get all employees'''
-    return employee
+    db_employees=db.query(database_model.Employee).all()
+    return db_employees
 
 
 @router.get('/employee/search',response_model=standard_response)
-def search_employee(Dept:str=None,min_salary:int=None,max_salary:int=None):
+def search_employee(Dept:str=None,min_salary:int=None,max_salary:int=None,db:Session=Depends(get_db)):
     '''to search and filter employee based on Department and salary'''
-    res=[]
-    for i in employee:
-        if Dept is not None and i['Dept']!=Dept:
-            continue
-        if min_salary is not None and i['salary']<min_salary:
-            continue
-        if max_salary is not None and i['salary']>max_salary:
-            continue
-        res.append(i)
-    return{
-        "status":"Success",
-        "message":"Employee fetched successfully",
-        "data":res
+    query = db.query(database_model.Employee)
+
+    if Dept is not None:
+        query = query.filter(database_model.Employee.Dept == Dept)
+
+    if min_salary is not None:
+        query = query.filter(database_model.Employee.salary >= min_salary)
+
+    if max_salary is not None:
+        query = query.filter(database_model.Employee.salary <= max_salary)
+
+    res = query.all()
+
+    return {
+        "status": "Success",
+        "message": "Employee fetched successfully",
+        "data": res
     }
 
 
 
-
 @router.get('/employee/{ID}',response_model=standard_response)
-def get_employee(ID:int):
+def get_employee(ID:int,db: Session=Depends(get_db)):
     '''to get employee by specific ID'''
-    for i in employee:
-        if i['ID']==ID:
-            return {
-                "status":"success",
-                "message":"Employee fetched successfully",
-                "data":i
-            }
-    raise HTTPException(
-        status_code=404,
-        detail="Employee not found"
-    )
-
-
-
-
-@router.put('/employee/update',response_model=standard_response)
-def update_employee(ID:int,e1:Employee):
-    '''to modify employee by specifying ID'''
-    for index,e in enumerate(employee):
-        if e['ID']==ID:
-            employee[index]=e1.model_dump()
-            return{
-                "status":"success",
-                "message":"Employee updated",
-                "data":e1
-            }
-    raise HTTPException(
-        status_code=404,
-        detail="Employee not found"
-    )
-
-@router.post('/employee/create')
-def create_employee(e1:Employee):
-        '''To create new entry of employee'''
-        for i in employee:
-            if i["ID"]==e1.ID:
-                raise HTTPException(
-                    status_code=400,
-                    detail="Employee already exist"
-                )
-        employee.append(e1.model_dump())
-        return{
-            "status":"success",
-            "message":"Employee created successfully"
+    db_employee=db.query(database_model.Employee).filter(database_model.Employee.ID==ID).first()
+    if db_employee:
+        return {
+           "status":"success",
+           "message":"Employee fetched successfully",
+            "data":db_employee
         }
+    raise HTTPException(
+        status_code=404,
+        detail="Employee not found"
+    )
+
+
+@router.put('/employee/update', response_model=standard_response)
+def update_employee(ID: int, e1: Employee, db: Session = Depends(get_db)):
+    """Update employee by ID"""
+    employee = (db.query(database_model.Employee).filter(database_model.Employee.ID == ID).first())
+
+    if not employee:
+        raise HTTPException(
+            status_code=404,
+            detail="Employee not found"
+        )
+
+    employee.Name = e1.Name
+    employee.email = e1.email
+    employee.password = e1.password
+    employee.Dept = e1.Dept
+    employee.salary = e1.salary
+
+    db.commit()
+    db.refresh(employee)
+
+    return {
+        "status": "success",
+        "message": "Employee updated",
+        "data": employee
+    }
+
+
+
+@router.post("/employee/create")
+def create_employee(e1: Employee, db: Session = Depends(get_db)):
+    """Create new employee"""
+
+    existing_employee = (db.query(database_model.Employee).filter(database_model.Employee.ID == e1.ID).first())
+
+    if existing_employee:
+        raise HTTPException(
+            status_code=400,
+            detail="Employee already exists"
+        )
+
+    new_employee = database_model.Employee(**e1.model_dump())
+
+    db.add(new_employee)
+    db.commit()
+    db.refresh(new_employee)
+
+    return {
+        "status": "success",
+        "message": "Employee created successfully",
+        "data": new_employee
+    }
+
 
 @router.delete('/employee/delete')
-def delete_employee(ID:int):
+def delete_employee(ID:int,db:Session=Depends(get_db)):
+
     '''To delete employee by specifying ID'''
-    for index,e in enumerate(employee):
-        if e['ID']==ID:
-            employee.pop(index)
-            return{
-                "status":"success",
-                "message":"Employee deleted"
-            }
-    raise HTTPException(
-        status_code=404,
-        detail="Employee not found"
-    )
+    db_employee = (db.query(database_model.Employee).filter(database_model.Employee.ID == ID).first())
+
+    if not db_employee:
+        raise HTTPException(
+            status_code=404,
+            detail="Employee not found"
+        )
+
+    db.delete(db_employee)
+    db.commit()
+
+    return {
+        "status": "success",
+        "message": "Employee deleted"
+    }
     
