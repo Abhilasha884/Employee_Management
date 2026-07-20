@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from . import database_model
 
 router=APIRouter()
-@router.get('/employee')
+@router.get('/employee',response_model=standard_response)
 def get_employees(db: Session=Depends(get_db)):
     '''to get all employees'''
     db_employees=db.query(database_model.Employee).all()

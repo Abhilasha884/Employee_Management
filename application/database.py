@@ -12,11 +12,7 @@ db_url = URL.create(
 )
 
 engine=create_engine(db_url)
-session=sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine
-)
+session=sessionmaker(autocommit=False,autoflush=False,bind=engine)
 
 
 def get_db():
